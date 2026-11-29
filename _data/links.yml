@@ -1,5 +1,11 @@
 # 링크 모음
 # 블로그 글쓰기 화면이나 관리 화면에서 바뀌어요. 직접 고쳐도 돼요.
+- id: mx16c91nqv6j
+  title: MIT 오픈 코스
+  url: https://ocw.mit.edu/
+  note: MIT 의 공개 강의. 집에서도 쉽게 할 수 있음
+  project: cs
+  added: "2026-11-29"
 - id: ms2026kr
   title: Missing Semester 한국어 번역 (2026)
   url: https://missing-semester-kr.github.io/
