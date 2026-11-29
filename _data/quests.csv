@@ -1,16 +1,16 @@
 id,done,recalled,season,type,quest,practice,branches,resource,hours,date,requires
 S0-69fab2,FALSE,FALSE,S0 튜토리얼,메인,"게임 규칙 탭 읽고, 학습 블로그(GitHub Pages) 배포하기",블로그에 첫 리포트 올리기,프론트: 정적 사이트와 GitHub Pages 배포 | 서버: Cloudflare Workers로 만든 블로그 API,게임 규칙 탭 / 학습 블로그,2,,
 S0-863670,FALSE,FALSE,S0 튜토리얼,메인,Missing Semester: 셸과 Git 강의,"강의 연습 문제 몇 개를 터미널에서 풀고, 이 블로그 저장소로 브랜치와 커밋 만져 보기",서버: SSH로 리눅스 서버 다루기 | 프론트: npm 스크립트와 패키지 매니저 | AI: Claude Code 같은 터미널 AI 도구 | 서버: CI/CD는 셸 스크립트 자동화,missing.csail.mit.edu,3,,
-S1-0540f7,FALSE,FALSE,S1 SICP,메인,1.1 프로시저와 표현식,Racket(Scheme) REPL을 깔고 책의 예제를 직접 쳐 보기,"프론트: JavaScript의 일급 함수 | AI: 프롬프트도 프로그램(입력, 규칙, 출력 형식)",SICP 1.1 / CS 61A,3,,S0-69fab2
-S1-8bbf66,FALSE,FALSE,S1 SICP,메인,1.1 연습문제 풀기,연습문제를 REPL에서 돌려 보며 풀기,,SICP 연습문제,3,,S1-0540f7
-S1-02fabd,FALSE,FALSE,S1 SICP,메인,1.2 재귀 프로세스와 반복 프로세스,같은 함수를 재귀와 반복 두 방식으로 짜서 큰 입력으로 돌려 보기,서버: JVM 호출 스택과 StackOverflowError | AI: 생각의 사슬(CoT)은 계산 과정을 펼치는 것,SICP 1.2 / CS 61A,3,,S1-8bbf66
-S1-de69f7,FALSE,FALSE,S1 SICP,메인,1.3 고차 함수 + 연습문제,"자주 쓰는 언어로 map, filter, reduce를 직접 만들어 보기","서버: Java 람다와 Stream API | 프론트: map, filter, reduce와 React 훅",SICP 1.3 / CS 61A,4,,S1-02fabd
-S1-b5fa02,FALSE,FALSE,S1 SICP,메인,2.1~2.2 데이터 추상화와 계층적 데이터,유리수나 구간 같은 작은 데이터 추상화를 직접 만들어 보기,"서버: DTO와 도메인 모델의 경계 | 프론트: 컴포넌트 props로 데이터 감추기 | 서버: 단위 테스트는 추상화 경계가 있어야 쉽다 | 서버: 모놀리스와 마이크로서비스, 경계 나누기 | 프론트: 유틸리티 CSS(Tailwind)와 컴포넌트 추상화 | 프론트: 웹 컴포넌트와 Shadow DOM, 캡슐화 | 프론트: 디자인 시스템은 UI의 추상화 장벽 | 프론트: 컴포넌트 테스트와 E2E 테스트(Playwright) | AI: LLM 회귀 테스트(평가 세트 고정하기)",SICP 2.1~2.2,4,,S1-de69f7
-S1-ae18ac,FALSE,FALSE,S1 SICP,사이드,2.3~2.5 기호 데이터와 범용 연산,기호 미분기를 만들어 식 몇 개를 미분해 보기,"서버: 인터페이스와 다형성, 스프링 DI | AI: 토큰화, 글을 기호로 쪼개기 | 프론트: 시맨틱 HTML, 태그는 의미를 담은 기호",SICP 2.3~2.5,5,,S1-b5fa02
-S1-00196c,FALSE,FALSE,S1 SICP,메인,3.1~3.2 상태와 환경 모델,카운터나 은행 계좌를 클로저로 만들어 상태가 어떻게 남는지 확인하기,서버: 싱글톤 스프링 빈에 상태를 두면 생기는 일 | 프론트: 클로저와 React 상태,SICP 3.1~3.2,4,,S1-b5fa02
-S1-3cf879,FALSE,FALSE,S1 SICP,사이드,3.3~3.5 가변 데이터와 스트림,무한 스트림으로 소수나 피보나치 수열 만들어 보기,서버: 리액티브 스트림(WebFlux)과 지연 평가 | 프론트: 이벤트 스트림(RxJS) | AI: LLM 스트리밍 응답 | 프론트: 시그널 기반 반응성(SolidJS),SICP 3.3~3.5,6,,S1-00196c
-S1-d44926,FALSE,FALSE,S1 SICP,보스,61A Scheme 인터프리터 완성,"인터프리터를 완성하고, S8에서 다시 만날 구조(읽기, 평가, 환경)를 README에 정리하기",AI: 인터프리터와 코드 실행 도구를 쓰는 에이전트,CS 61A 프로젝트,12,,S1-00196c
-S1-6e4f9f,FALSE,FALSE,S1 SICP,복습,시즌 회고와 모의 면접,"시즌 회고를 쓰고, 모의 면접에서 개념을 얼마나 넓혀 갈 수 있는지 보기",,-,1,,S1-d44926
+S1-0540f7,FALSE,FALSE,S1 SICP,메인,1.1 프로시저와 표현식,Racket(Scheme) REPL을 깔고 책의 예제를 직접 쳐 보기,"프론트: JavaScript의 일급 함수 | AI: 프롬프트도 프로그램(입력, 규칙, 출력 형식)",SICP 1.1 / MIT 6.001 강의 1A,3,,S0-69fab2
+S1-8bbf66,FALSE,FALSE,S1 SICP,메인,1.1 연습문제 풀기,연습문제를 REPL에서 돌려 보며 풀기,,SICP 1.1 연습문제,3,,S1-0540f7
+S1-02fabd,FALSE,FALSE,S1 SICP,메인,1.2 재귀 프로세스와 반복 프로세스,같은 함수를 재귀와 반복 두 방식으로 짜서 큰 입력으로 돌려 보기,서버: JVM 호출 스택과 StackOverflowError | AI: 생각의 사슬(CoT)은 계산 과정을 펼치는 것,SICP 1.2 / MIT 6.001 강의 1B,3,,S1-8bbf66
+S1-de69f7,FALSE,FALSE,S1 SICP,메인,1.3 고차 함수 + 연습문제,"자주 쓰는 언어로 map, filter, reduce를 직접 만들어 보기","서버: Java 람다와 Stream API | 프론트: map, filter, reduce와 React 훅",SICP 1.3 / MIT 6.001 강의 2A,4,,S1-02fabd
+S1-b5fa02,FALSE,FALSE,S1 SICP,메인,2.1~2.2 데이터 추상화와 계층적 데이터,유리수나 구간 같은 작은 데이터 추상화를 직접 만들어 보기,"서버: DTO와 도메인 모델의 경계 | 프론트: 컴포넌트 props로 데이터 감추기 | 서버: 단위 테스트는 추상화 경계가 있어야 쉽다 | 서버: 모놀리스와 마이크로서비스, 경계 나누기 | 프론트: 유틸리티 CSS(Tailwind)와 컴포넌트 추상화 | 프론트: 웹 컴포넌트와 Shadow DOM, 캡슐화 | 프론트: 디자인 시스템은 UI의 추상화 장벽 | 프론트: 컴포넌트 테스트와 E2E 테스트(Playwright) | AI: LLM 회귀 테스트(평가 세트 고정하기)","SICP 2.1~2.2 / MIT 6.001 강의 2B, 3A",4,,S1-de69f7
+S1-ae18ac,FALSE,FALSE,S1 SICP,사이드,2.3~2.5 기호 데이터와 범용 연산,기호 미분기를 만들어 식 몇 개를 미분해 보기,"서버: 인터페이스와 다형성, 스프링 DI | AI: 토큰화, 글을 기호로 쪼개기 | 프론트: 시맨틱 HTML, 태그는 의미를 담은 기호","SICP 2.3~2.5 / MIT 6.001 강의 3B, 4B",5,,S1-b5fa02
+S1-00196c,FALSE,FALSE,S1 SICP,메인,3.1~3.2 상태와 환경 모델,카운터나 은행 계좌를 클로저로 만들어 상태가 어떻게 남는지 확인하기,서버: 싱글톤 스프링 빈에 상태를 두면 생기는 일 | 프론트: 클로저와 React 상태,SICP 3.1~3.2 / MIT 6.001 강의 5A,4,,S1-b5fa02
+S1-3cf879,FALSE,FALSE,S1 SICP,사이드,3.3~3.5 가변 데이터와 스트림,무한 스트림으로 소수나 피보나치 수열 만들어 보기,서버: 리액티브 스트림(WebFlux)과 지연 평가 | 프론트: 이벤트 스트림(RxJS) | AI: LLM 스트리밍 응답 | 프론트: 시그널 기반 반응성(SolidJS),"SICP 3.3~3.5 / MIT 6.001 강의 5B, 6A, 6B",6,,S1-00196c
+S1-ef0dd4,FALSE,FALSE,S1 SICP,보스,메타서큘러 평가기 만들기 (SICP 4.1),"책의 평가기를 직접 쳐서 돌리고, let이나 cond 같은 문법 하나를 새로 붙여 보기. S8에서 다시 만날 구조(읽기, 평가, 환경)를 README에 정리하기",AI: 인터프리터와 코드 실행 도구를 쓰는 에이전트,"SICP 4.1 / MIT 6.001 강의 7A, 7B",12,,S1-00196c
+S1-6e4f9f,FALSE,FALSE,S1 SICP,복습,시즌 회고와 모의 면접,"시즌 회고를 쓰고, 모의 면접에서 개념을 얼마나 넓혀 갈 수 있는지 보기",,-,1,,S1-ef0dd4
 S2-c436b4,FALSE,FALSE,S2 CS:APP,복습,지난 시즌 돌아보기: S1에 쓴 글 다시 읽기,다시 읽다 새로 엮이는 게 있으면 그 글에 덧붙이기,,내 노트,0.5,,S1-6e4f9f
 S2-96abcf,FALSE,FALSE,S2 CS:APP,메인,1장 개관 + 2장 정수 표현,C로 정수 오버플로를 일부러 일으키고 비트를 출력해 보기,"서버: int 오버플로와 2038년 문제 | AI: 모델 양자화(int8, int4)",CS:APP 1~2장 / CS 61C,4,,S2-c436b4
 S2-42969c,FALSE,FALSE,S2 CS:APP,메인,2장 부동소수점,0.1+0.2의 비트를 직접 출력해 보며 왜 0.3이 아닌지 확인하기,"서버: 금액은 왜 BigDecimal인가 | 프론트: JavaScript 숫자는 모두 double | AI: fp16, bf16과 모델 정밀도",CS:APP 2장,3,,S2-96abcf
@@ -29,16 +29,21 @@ S2-8b0c8b,FALSE,FALSE,S2 CS:APP,보스,Malloc Lab,내 할당기의 설계와 성
 S2-40b1c7,FALSE,FALSE,S2 CS:APP,사이드,10~12장 + Proxy Lab,동시 접속을 받는 작은 프록시를 만들어 브라우저로 붙어 보기,서버: 톰캣 스레드 풀과 요청 처리 | 서버: Nginx 리버스 프록시 | 서버: 서비스 메시와 사이드카 프록시,CS:APP 10~12장,20,,S2-376122 S2-6b09a2
 S2-c85469,FALSE,FALSE,S2 CS:APP,복습,시즌 회고와 모의 면접,"시즌 회고를 쓰고, 모의 면접에서 개념을 얼마나 넓혀 갈 수 있는지 보기",,-,1,,S2-8b0c8b
 S3-7f030d,FALSE,FALSE,S3 운영체제,복습,지난 시즌 돌아보기: S2에 쓴 글 다시 읽기,다시 읽다 새로 엮이는 게 있으면 그 글에 덧붙이기,,내 노트,0.5,,S2-c85469
-S3-ac2d74,FALSE,FALSE,S3 운영체제,메인,"프로세스, 프로세스 API, 제한적 직접 실행",OSTEP 시뮬레이터 숙제를 직접 돌려 보기,"서버: 컨테이너 격리(namespace, cgroup) | 서버: 서버리스는 요청마다 뜨고 지는 프로세스 | 프론트: Web API는 브라우저가 주는 시스템 콜 | 프론트: Electron과 Tauri의 프로세스 구조 | AI: 컨텍스트 격리(서브 에이전트)는 프로세스 격리",OSTEP 4~6장 / CS 162,3,,S3-7f030d S2-376122
+S3-ac2d74,FALSE,FALSE,S3 운영체제,메인,"프로세스, 프로세스 API, 제한적 직접 실행",OSTEP 시뮬레이터 숙제를 직접 돌려 보기,"서버: 컨테이너 격리(namespace, cgroup) | 서버: 서버리스는 요청마다 뜨고 지는 프로세스 | 프론트: Web API는 브라우저가 주는 시스템 콜 | 프론트: Electron과 Tauri의 프로세스 구조 | AI: 컨텍스트 격리(서브 에이전트)는 프로세스 격리",OSTEP 4~6장 / xv6 책 1~2장,3,,S3-7f030d S2-376122
+S3-84672f,FALSE,FALSE,S3 운영체제,메인,xv6 랩: Unix 유틸리티 (util),"xv6 위에서 sleep, find, xargs를 직접 만들기. 맨손 셸에서 쓴 fork, exec, pipe를 다시 만나요",서버: 리눅스 서버의 프로세스와 파이프,MIT 6.1810 랩 util,4,,S3-ac2d74 S2-1ccc9d
+S3-09e9aa,FALSE,FALSE,S3 운영체제,메인,xv6 랩: 시스템 콜 추가 (syscall),시스템 콜 하나를 직접 추가해 사용자 프로그램에서 커널까지 호출이 어떻게 넘어가는지 따라가기,서버: 컨테이너 격리도 결국 시스템 콜 | AI: 코드 실행 도구의 샌드박스,MIT 6.1810 랩 syscall,4,,S3-84672f
 S3-1c1be3,FALSE,FALSE,S3 운영체제,메인,CPU 스케줄링 (FIFO부터 MLFQ까지),스케줄러 시뮬레이터에 여러 작업을 넣어 정책별 결과 비교하기,"서버: 스레드 풀 크기 정하기 | AI: 추론 서버의 배치 스케줄링 | 서버: 부하 이동, 급하지 않은 일은 한가할 때 | 프론트: 16ms 프레임 예산과 메인 스레드",OSTEP 7~9장,3,,S3-ac2d74
-S3-e40832,FALSE,FALSE,S3 운영체제,메인,"주소 공간, 세그멘테이션, 페이징, TLB",페이지 테이블 시뮬레이터로 주소 변환을 직접 돌려 보기,서버: 컨테이너 메모리 제한과 OOM Killer | 서버: 가상 머신과 컨테이너의 차이,OSTEP 13~20장 / CS 162,5,,S3-1c1be3 S2-6b09a2
+S3-e40832,FALSE,FALSE,S3 운영체제,메인,"주소 공간, 세그멘테이션, 페이징, TLB",페이지 테이블 시뮬레이터로 주소 변환을 직접 돌려 보기,서버: 컨테이너 메모리 제한과 OOM Killer | 서버: 가상 머신과 컨테이너의 차이,OSTEP 13~20장 / xv6 책 3장,5,,S3-1c1be3 S2-6b09a2
+S3-617799,FALSE,FALSE,S3 운영체제,메인,xv6 랩: 페이지 테이블 (pgtbl),페이지 테이블을 출력하고 고쳐 보며 주소 변환을 커널 안에서 직접 보기,서버: JVM 힙과 가상 메모리,MIT 6.1810 랩 pgtbl,6,,S3-e40832 S3-09e9aa
 S3-584840,FALSE,FALSE,S3 운영체제,메인,스와핑과 페이지 교체 정책,LRU와 FIFO를 직접 짜서 같은 접근 패턴으로 비교하기,"서버: 캐시 교체 정책(LRU, Redis maxmemory) | AI: 컨텍스트 압축은 무엇을 내보낼지 고르는 문제",OSTEP 21~22장,3,,S3-e40832 S2-aaa2ce
-S3-e54e24,FALSE,FALSE,S3 운영체제,메인,스레드와 락,락 없이 생기는 경쟁 조건을 코드로 재현하고 락으로 고치기,"서버: synchronized, 분산 락, @Transactional과 동시성 | 프론트: JavaScript는 왜 싱글 스레드인가",OSTEP 26~29장 / CS 162,4,,S3-584840 S2-40b1c7
+S3-e54e24,FALSE,FALSE,S3 운영체제,메인,스레드와 락,락 없이 생기는 경쟁 조건을 코드로 재현하고 락으로 고치기,"서버: synchronized, 분산 락, @Transactional과 동시성 | 프론트: JavaScript는 왜 싱글 스레드인가",OSTEP 26~29장 / xv6 책 6장,4,,S3-584840 S2-40b1c7
+S3-b6e170,FALSE,FALSE,S3 운영체제,메인,xv6 랩: 락 (lock),커널 메모리 할당기와 버퍼 캐시의 락 경합을 줄여 보기. 경합을 숫자로 재고 비교하기,서버: 커넥션 풀과 락 경합,MIT 6.1810 랩 lock,5,,S3-e54e24
 S3-3d57eb,FALSE,FALSE,S3 운영체제,메인,"조건 변수, 세마포어, 동시성 버그","세마포어로 생산자-소비자를 짜고, 일부러 교착 상태도 만들어 보기",서버: 커넥션 풀(HikariCP)과 데드락 | 프론트: async/await와 이벤트 루프,OSTEP 30~32장,4,,S3-e54e24
-S3-53c5ba,FALSE,FALSE,S3 운영체제,메인,"I/O 장치, 디스크, 파일 시스템 구현",strace로 파일 하나를 읽을 때 부르는 시스템 콜 지켜보기,"서버: 논블로킹 I/O(Netty, WebFlux) | 서버: 로그 파일과 로그 수집",OSTEP 36~40장,4,,S3-3d57eb
+S3-53c5ba,FALSE,FALSE,S3 운영체제,메인,"I/O 장치, 디스크, 파일 시스템 구현",strace로 파일 하나를 읽을 때 부르는 시스템 콜 지켜보기,"서버: 논블로킹 I/O(Netty, WebFlux) | 서버: 로그 파일과 로그 수집",OSTEP 36~40장 / xv6 책 8장,4,,S3-3d57eb
+S3-26d95f,FALSE,FALSE,S3 운영체제,메인,xv6 랩: 파일 시스템 (fs),큰 파일과 심볼릭 링크를 지원하게 xv6 파일 시스템을 고치기,서버: 데이터베이스가 파일 위에 서는 방식,MIT 6.1810 랩 fs,5,,S3-53c5ba
 S3-452bc3,FALSE,FALSE,S3 운영체제,메인,크래시 일관성과 저널링,파일을 쓰는 도중 프로세스를 죽여 보고 무엇이 남는지 확인하기,서버: DB의 WAL과 메시지 큐의 내구성,OSTEP 42장,3,,S3-53c5ba
 S3-a6e2fe,FALSE,FALSE,S3 운영체제,보스,스레드 안전한 생산자-소비자 큐 구현 + 부하 테스트,"C와 pthread로 만들어, S6 HTTP 서버가 그대로 가져다 쓸 부품으로 남기기","서버: 메시지 큐(Kafka, RabbitMQ) | AI: 작업 큐로 LLM 요청 몰아 처리하기 | 서버: 백프레셔, 큐가 차면 생산자를 늦추기","OSTEP 30장 참고 (C, pthread)",6,,S3-452bc3
-S3-acfae6,FALSE,FALSE,S3 운영체제,사이드,"xv6 랩 2~3개 (시스템 콜, 페이지 테이블)",시스템 콜 하나를 직접 추가해 커널 고쳐 보기,,MIT 6.1810,20,,S3-e40832
+S3-3cc7eb,FALSE,FALSE,S3 운영체제,사이드,"xv6 랩 더 하기: traps, cow, mmap",copy-on-write fork나 mmap을 구현해 보기,서버: 도커 이미지 레이어와 copy-on-write,MIT 6.1810,15,,S3-617799
 S3-ec5bbd,FALSE,FALSE,S3 운영체제,복습,시즌 회고와 모의 면접,"시즌 회고를 쓰고, 모의 면접에서 개념을 얼마나 넓혀 갈 수 있는지 보기",,-,1,,S3-a6e2fe
 S4-69a9fd,FALSE,FALSE,S4 CS 수학,복습,지난 시즌 돌아보기: S3에 쓴 글 다시 읽기,다시 읽다 새로 엮이는 게 있으면 그 글에 덧붙이기,,내 노트,0.5,,S3-ec5bbd
 S4-7ca9d7,FALSE,FALSE,S4 CS 수학,메인,증명과 귀납법,작은 정리 하나를 귀납법으로 직접 증명해 보기,,MCS / MIT 6.042J,5,,S4-69a9fd
@@ -83,18 +88,20 @@ S6-8583e1,FALSE,FALSE,S6 네트워크,보스,"C 소켓으로 HTTP 서버 만들�
 S6-9b01e5,FALSE,FALSE,S6 네트워크,사이드,TCP 직접 구현 랩,구현하며 만난 버그와 고친 과정 남기기,,Stanford CS 144,25,,S6-4ba52c
 S6-49c89a,FALSE,FALSE,S6 네트워크,복습,시즌 회고와 모의 면접,"시즌 회고를 쓰고, 모의 면접에서 개념을 얼마나 넓혀 갈 수 있는지 보기",,-,1,,S6-8583e1
 S7-09aded,FALSE,FALSE,S7 데이터베이스,복습,지난 시즌 돌아보기: S6에 쓴 글 다시 읽기,다시 읽다 새로 엮이는 게 있으면 그 글에 덧붙이기,,내 노트,0.5,,S6-49c89a
-S7-5667c2,FALSE,FALSE,S7 데이터베이스,메인,"디스크, 파일 구조, 버퍼 관리",같은 데이터를 순차와 무작위로 읽어 속도 비교하기,서버: MySQL InnoDB 버퍼 풀 | 서버: MySQL과 PostgreSQL의 저장 방식 차이 | 서버: 컬럼형 DB(ClickHouse)가 분석에 빠른 이유 | AI: 청킹은 문서를 페이지로 나누기,Berkeley CS 186,4,,S7-09aded S3-53c5ba S2-8b0c8b
-S7-0b2966,FALSE,FALSE,S7 데이터베이스,메인,B+Tree 인덱스,작은 B+Tree를 짜서 삽입하며 노드 분할 출력해 보기,서버: 인덱스 설계와 실행 계획(EXPLAIN) | AI: RAG는 검색 인덱스에 생성을 붙인 것,CS 186,4,,S7-5667c2 S5-2433ad
-S7-e842b0,FALSE,FALSE,S7 데이터베이스,메인,해시 인덱스와 외부 정렬,메모리보다 큰 파일을 나눠 정렬하고 합치는 코드 짜 보기,서버: 대용량 정렬과 페이징 쿼리 | 서버: 검색 엔진(Elasticsearch)과 역색인,CS 186,3,,S7-0b2966 S5-5a2f9e S5-70bfb0
-S7-6a2e13,FALSE,FALSE,S7 데이터베이스,메인,조인 알고리즘과 쿼리 최적화,회사 쿼리 하나의 EXPLAIN을 읽고 인덱스를 바꿔 보기,"서버: JPA가 만드는 쿼리, N+1과 fetch join",CS 186,5,,S7-e842b0 S4-12ea74
-S7-6f4ded,FALSE,FALSE,S7 데이터베이스,메인,"트랜잭션, 2PL, MVCC",격리 수준별 이상 현상을 실제 DB에서 재현하기,"서버: @Transactional 격리 수준, 낙관적 락과 비관적 락",CS 186,5,,S7-6a2e13 S3-e54e24
-S7-a2862e,FALSE,FALSE,S7 데이터베이스,메인,로깅과 복구 (ARIES),로그로 복구하는 과정을 흉내 내는 작은 코드 짜 보기,"서버: 백업과 복구, 바이너리 로그",CS 186,3,,S7-6f4ded S3-452bc3
+S7-5667c2,FALSE,FALSE,S7 데이터베이스,메인,"디스크, 파일 구조, 버퍼 관리",같은 데이터를 순차와 무작위로 읽어 속도 비교하기,서버: MySQL InnoDB 버퍼 풀 | 서버: MySQL과 PostgreSQL의 저장 방식 차이 | 서버: 컬럼형 DB(ClickHouse)가 분석에 빠른 이유 | AI: 청킹은 문서를 페이지로 나누기,MIT 6.5830 / Red Book,4,,S7-09aded S3-53c5ba S2-8b0c8b
+S7-d36773,FALSE,FALSE,S7 데이터베이스,메인,GoDB 랩 1: 힙 파일과 버퍼 풀,디스크의 페이지를 읽고 쓰는 힙 파일과 버퍼 풀을 Go로 구현해 테스트 통과시키기,서버: InnoDB 버퍼 풀,MIT 6.5830 GoDB 랩 1,8,,S7-5667c2
+S7-0b2966,FALSE,FALSE,S7 데이터베이스,메인,B+Tree 인덱스,작은 B+Tree를 짜서 삽입하며 노드 분할 출력해 보기,서버: 인덱스 설계와 실행 계획(EXPLAIN) | AI: RAG는 검색 인덱스에 생성을 붙인 것,MIT 6.5830,4,,S7-5667c2 S5-2433ad
+S7-e842b0,FALSE,FALSE,S7 데이터베이스,메인,해시 인덱스와 외부 정렬,메모리보다 큰 파일을 나눠 정렬하고 합치는 코드 짜 보기,서버: 대용량 정렬과 페이징 쿼리 | 서버: 검색 엔진(Elasticsearch)과 역색인,MIT 6.5830,3,,S7-0b2966 S5-5a2f9e S5-70bfb0
+S7-6a2e13,FALSE,FALSE,S7 데이터베이스,메인,조인 알고리즘과 쿼리 최적화,회사 쿼리 하나의 EXPLAIN을 읽고 인덱스를 바꿔 보기,"서버: JPA가 만드는 쿼리, N+1과 fetch join",MIT 6.5830,5,,S7-e842b0 S4-12ea74
+S7-48b753,FALSE,FALSE,S7 데이터베이스,메인,"GoDB 랩 2: 쿼리 실행 (필터, 조인, 집계)",연산자를 하나씩 구현하고 -explain으로 쿼리 계획이 어떻게 도는지 보기,서버: 실행 계획(EXPLAIN) 읽기,MIT 6.5830 GoDB 랩 2,8,,S7-6a2e13 S7-d36773
+S7-6f4ded,FALSE,FALSE,S7 데이터베이스,메인,"트랜잭션, 2PL, MVCC",격리 수준별 이상 현상을 실제 DB에서 재현하기,"서버: @Transactional 격리 수준, 낙관적 락과 비관적 락",MIT 6.5830,5,,S7-6a2e13 S3-e54e24
+S7-1372da,FALSE,FALSE,S7 데이터베이스,메인,GoDB 랩 3: 트랜잭션과 잠금,"페이지 단위 2단계 잠금으로 트랜잭션을 붙이고, 교착 상태를 찾아 끊기",서버: @Transactional과 격리 수준,MIT 6.5830 GoDB 랩 3,8,,S7-6f4ded S7-48b753
+S7-a2862e,FALSE,FALSE,S7 데이터베이스,메인,로깅과 복구 (ARIES),로그로 복구하는 과정을 흉내 내는 작은 코드 짜 보기,"서버: 백업과 복구, 바이너리 로그",MIT 6.5830 / ARIES 논문,3,,S7-6f4ded S3-452bc3
 S7-63660c,FALSE,FALSE,S7 데이터베이스,보스,내 DB 서버: S5 해시 테이블과 append-only 로그로 KV 저장소를 만들어 S6 서버 뒤에 붙이기,"HTTP로 넣고 꺼내고, 서버를 죽였다 살려도 데이터가 남는지 확인하기. 설계와 한계를 README로",서버: Redis도 같은 구조 | AI: 벡터 DB의 저장 구조 | AI: 에이전트의 장기 기억 저장소,직접 구현 (C),12,,S7-a2862e S5-5a2f9e S6-8583e1
 S7-ffd1bf,FALSE,FALSE,S7 데이터베이스,사이드,Red Book 논문 3편 골라 읽기,읽은 논문의 아이디어 하나를 작은 코드로 흉내 내 보기,AI: 벡터 DB 논문 하나 골라 보기,Readings in Database Systems,6,,S7-6f4ded
-S7-c4551a,FALSE,FALSE,S7 데이터베이스,사이드,"BusTub 프로젝트 (버퍼 풀, 인덱스)",버퍼 풀을 구현하고 테스트 통과시키기,,CMU 15-445,30,,S7-5667c2 S7-0b2966
 S7-6969aa,FALSE,FALSE,S7 데이터베이스,복습,시즌 회고와 모의 면접,"시즌 회고를 쓰고, 모의 면접에서 개념을 얼마나 넓혀 갈 수 있는지 보기",,-,1,,S7-63660c
 S8-93dc84,FALSE,FALSE,S8 인터프리터,복습,지난 시즌 돌아보기: S7에 쓴 글 다시 읽기,다시 읽다 새로 엮이는 게 있으면 그 글에 덧붙이기,,내 노트,0.5,,S7-6969aa
-S8-fd0c6a,FALSE,FALSE,S8 인터프리터,메인,시작하기와 스캐너 구현,스캐너로 내 코드 한 줄을 토큰으로 쪼개 보기,AI: LLM 토크나이저(BPE)와 비교,Crafting Interpreters 1~4장,4,,S8-93dc84 S1-d44926
+S8-fd0c6a,FALSE,FALSE,S8 인터프리터,메인,시작하기와 스캐너 구현,스캐너로 내 코드 한 줄을 토큰으로 쪼개 보기,AI: LLM 토크나이저(BPE)와 비교,Crafting Interpreters 1~4장,4,,S8-93dc84 S1-ef0dd4
 S8-5fb8bd,FALSE,FALSE,S8 인터프리터,메인,코드 표현과 파서,파서로 식의 파스 트리를 출력해 보기,"프론트: Babel, ESLint가 다루는 AST | 서버: SQL 파서 | 서버: GraphQL은 쿼리 언어, 파서와 리졸버 | 프론트: 브라우저가 HTML과 CSS를 파싱해 DOM 트리를 만드는 과정 | 프론트: SWC, esbuild는 빠르게 짠 컴파일러",Crafting Interpreters 5~6장,5,,S8-fd0c6a S5-2433ad
 S8-791d2d,FALSE,FALSE,S8 인터프리터,메인,"표현식 평가, 문장과 상태",내 인터프리터로 작은 프로그램 돌려 보기,"프론트: JavaScript 엔진(V8) | AI: 에이전트 루프는 읽고, 실행하고, 다시 읽는 인터프리터",Crafting Interpreters 7~8장,5,,S8-5fb8bd
 S8-dd3339,FALSE,FALSE,S8 인터프리터,메인,제어 흐름과 함수,클로저를 지원하게 만들고 카운터 예제 돌려 보기,AI: 함수 호출은 모델이 쓴 호출을 내가 실행하는 것,Crafting Interpreters 9~10장,5,,S8-791d2d
@@ -110,11 +117,11 @@ S9-0875ad,FALSE,FALSE,S9 분산 시스템,메인,DDIA 4장: 인코딩과 진화,
 S9-65b042,FALSE,FALSE,S9 분산 시스템,메인,DDIA 5~6장: 복제와 파티셔닝,로컬에 DB 복제를 띄워 복제 지연을 직접 만들어 보기,"서버: DB 레플리카와 읽기 분리, 샤딩",DDIA (1판 기준),5,,S9-0875ad S7-a2862e
 S9-03be58,FALSE,FALSE,S9 분산 시스템,메인,DDIA 7장: 트랜잭션,두 세션에서 같은 행을 동시에 고쳐 보며 격리 수준 비교하기,서버: 분산 트랜잭션과 사가 패턴,DDIA (1판 기준),3,,S9-65b042 S7-6f4ded
 S9-9cb89e,FALSE,FALSE,S9 분산 시스템,메인,"DDIA 8~9장: 분산 시스템의 문제, 일관성과 합의",시계가 어긋난 두 프로세스를 흉내 내 순서가 꼬이는 걸 재현하기,"서버: 분산 락과 멱등성 키 | 서버: CAP 정리 | 서버: 장애 유형, 서킷 브레이커, 우아한 기능 저하 | AI: 멀티 에이전트는 작은 분산 시스템",DDIA (1판 기준),7,,S9-03be58 S6-e158c1
-S9-513e60,FALSE,FALSE,S9 분산 시스템,메인,MapReduce 논문 + 랩,랩을 완성하고 워커를 일부러 죽여 보기,AI: 대규모 학습 데이터 처리,MIT 6.824 (현 6.5840),12,,S9-9cb89e S1-de69f7
-S9-1eac1f,FALSE,FALSE,S9 분산 시스템,메인,Raft 논문 정독,Raft 시각화(raft.github.io)에서 리더를 죽여 보며 동작 지켜보기,서버: etcd와 쿠버네티스,MIT 6.824,5,,S9-513e60
-S9-c7ca82,FALSE,FALSE,S9 분산 시스템,메인,Raft 랩: 리더 선출,테스트를 여러 번 돌려 실패를 재현하고 고치기,,MIT 6.824,10,,S9-1eac1f
-S9-9885b7,FALSE,FALSE,S9 분산 시스템,메인,Raft 랩: 로그 복제,테스트를 여러 번 돌려 실패를 재현하고 고치기,,MIT 6.824,15,,S9-c7ca82
-S9-24c7c5,FALSE,FALSE,S9 분산 시스템,메인,Raft 랩: 영속성과 스냅샷 + 테스트 수백 번 통과,"랩 테스트를 수백 번 돌려 통과시키고, 어디서 깨졌는지 기록해 두기",,MIT 6.824,15,,S9-9885b7
-S9-7318c7,FALSE,FALSE,S9 분산 시스템,보스,내 DB 서버를 Raft로 복제: Go 랩에서 검증한 Raft를 C로 옮겨 서버 3대 묶기,"서버 한 대를 죽여도 읽고 쓰기가 이어지는지 보여 주고, 1년 동안 자란 나무를 글 한 편으로 정리하기",서버: 레플리카와 장애 조치 | AI: 멀티 에이전트의 합의,"직접 구현 (C, 6.824 테스트를 기준 삼아)",25,,S9-24c7c5 S7-63660c S6-8583e1
+S9-513e60,FALSE,FALSE,S9 분산 시스템,메인,MapReduce 논문 + 랩,랩을 완성하고 워커를 일부러 죽여 보기,AI: 대규모 학습 데이터 처리,MIT 6.5840,12,,S9-9cb89e S1-de69f7
+S9-1eac1f,FALSE,FALSE,S9 분산 시스템,메인,Raft 논문 정독,Raft 시각화(raft.github.io)에서 리더를 죽여 보며 동작 지켜보기,서버: etcd와 쿠버네티스,MIT 6.5840,5,,S9-513e60
+S9-c7ca82,FALSE,FALSE,S9 분산 시스템,메인,Raft 랩: 리더 선출,테스트를 여러 번 돌려 실패를 재현하고 고치기,,MIT 6.5840,10,,S9-1eac1f
+S9-9885b7,FALSE,FALSE,S9 분산 시스템,메인,Raft 랩: 로그 복제,테스트를 여러 번 돌려 실패를 재현하고 고치기,,MIT 6.5840,15,,S9-c7ca82
+S9-24c7c5,FALSE,FALSE,S9 분산 시스템,메인,Raft 랩: 영속성과 스냅샷 + 테스트 수백 번 통과,"랩 테스트를 수백 번 돌려 통과시키고, 어디서 깨졌는지 기록해 두기",,MIT 6.5840,15,,S9-9885b7
+S9-7318c7,FALSE,FALSE,S9 분산 시스템,보스,내 DB 서버를 Raft로 복제: Go 랩에서 검증한 Raft를 C로 옮겨 서버 3대 묶기,"서버 한 대를 죽여도 읽고 쓰기가 이어지는지 보여 주고, 1년 동안 자란 나무를 글 한 편으로 정리하기",서버: 레플리카와 장애 조치 | AI: 멀티 에이전트의 합의,"직접 구현 (C, 6.5840 테스트를 기준 삼아)",25,,S9-24c7c5 S7-63660c S6-8583e1
 S9-b0ba95,FALSE,FALSE,S9 분산 시스템,사이드,DDIA 10~12장: 배치와 스트림 처리,작은 배치 처리나 스트림 처리 파이프라인 만들어 보기,서버: Kafka와 이벤트 기반 아키텍처 | AI: RAG 데이터 파이프라인,DDIA (1판 기준),6,,S9-65b042 S1-3cf879
 S9-fafeb5,FALSE,FALSE,S9 분산 시스템,복습,엔딩: 1년 회고 + 최종 모의 면접,S0 첫 리포트와 지금의 내 글을 나란히 놓고 비교해 보기,,-,3,,S9-7318c7

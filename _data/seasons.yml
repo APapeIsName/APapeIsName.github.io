@@ -10,7 +10,7 @@
   code: S1
   slug: s1
   title: 프로그램의 구조와 해석
-  refs: Berkeley CS 61A
+  refs: MIT 6.001 (Abelson, Sussman 1986 강의, OCW)
   book: Structure and Interpretation of Computer Programs
   blurb: 추상화로 프로그램을 쌓는 법을 익혀요.
 - id: S2 CS:APP
@@ -24,7 +24,7 @@
   code: S3
   slug: s3
   title: 운영체제
-  refs: Berkeley CS 162
+  refs: MIT 6.1810 (xv6 랩)
   book: "Operating Systems: Three Easy Pieces"
   blurb: 가상화, 동시성, 영속성. 운영체제의 세 가지 이야기.
 - id: S4 CS 수학
@@ -52,7 +52,7 @@
   code: S7
   slug: s7
   title: 데이터베이스 시스템
-  refs: Berkeley CS 186
+  refs: MIT 6.5830 (GoDB 랩)
   book: Readings in Database Systems
   blurb: 저장, 인덱스, 쿼리 실행, 트랜잭션의 내부.
 - id: S8 인터프리터
@@ -66,6 +66,6 @@
   code: S9
   slug: s9
   title: 분산 시스템
-  refs: MIT 6.824
+  refs: MIT 6.5840 (옛 6.824)
   book: Designing Data-Intensive Applications
   blurb: 복제, 합의, 장애. 그리고 Raft를 직접 구현해요.
