@@ -42,3 +42,9 @@
   note: S9 분산 시스템. Raft 랩(Go)이 여기 있어요
   project: cs
   added: "2026-11-29"
+- id: mit600f08kr
+  title: MIT 6.00 컴퓨터 과학과 프로그래밍 입문, 파이썬 (인프런, Fall 2008)
+  url: https://www.inflearn.com/course/mit-%EA%B3%B5%EA%B0%9C%EA%B0%95%EC%A2%8C-python
+  note: 무료, 24강. 한국어 자막은 15강까지. S5 MIT 6.006 전에 파이썬 익히기, 후반 시뮬레이션 강의는 S4 확률과 짝
+  project: cs
+  added: "2026-11-29"
