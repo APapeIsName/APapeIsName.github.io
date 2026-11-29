@@ -18,3 +18,27 @@
   note: 영어 원본. 강의마다 유튜브 영상과 연습 문제가 있어요
   project: cs
   added: "2026-11-20"
+- id: mit6006s20
+  title: MIT 6.006 알고리즘 (OCW, Spring 2020)
+  url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+  note: S5 알고리즘의 주 자료. 강의 영상, 노트, 문제 세트와 풀이
+  project: cs
+  added: "2026-11-29"
+- id: mit6042js15
+  title: MIT 6.042J 컴퓨터 과학을 위한 수학 (OCW, Spring 2015)
+  url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/
+  note: S4 CS 수학의 주 자료. 교재 Mathematics for Computer Science가 이 강의 책
+  project: cs
+  added: "2026-11-29"
+- id: mit6810
+  title: MIT 6.1810 운영체제 엔지니어링 (xv6)
+  url: https://pdos.csail.mit.edu/6.1810/
+  note: S3 xv6 사이드 과제. C로 RISC-V 교육용 OS를 고치는 랩
+  project: cs
+  added: "2026-11-29"
+- id: mit65840
+  title: MIT 6.5840 분산 시스템 (옛 6.824)
+  url: https://pdos.csail.mit.edu/6.824/
+  note: S9 분산 시스템. Raft 랩(Go)이 여기 있어요
+  project: cs
+  added: "2026-11-29"
