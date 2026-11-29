@@ -279,6 +279,29 @@
   if (!weekHasActivity(wk)) wk = addDays(wk, -7);
   while (weekHasActivity(wk)) { streak++; wk = addDays(wk, -7); }
 
+  /* 발자국: 출석부에 적은 공부 시간과 이번 주 기록. 마감이나 밀림 대신 지나온 길을 보여 줘요. */
+  function hmMin(v) { var p = String(v).split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+  function dayMinutes(c) {
+    if (c.sessions && c.sessions.length) return c.sessions.reduce(function (a, x) { var d = hmMin(x.to) - hmMin(x.from); return a + (d > 0 ? d : d + 1440); }, 0);
+    if (c.minutes != null) return Number(c.minutes) || 0;
+    if (c.start && c.end) { var m = Math.round((new Date(c.end) - new Date(c.start)) / 60000); return m > 0 && m <= 720 ? m : 0; }
+    return 0;
+  }
+  function durText(m) { return m < 60 ? m + "분" : Math.floor(m / 60) + "시간" + (m % 60 ? " " + (m % 60) + "분" : ""); }
+  var checkinDays = {};
+  (C.checkins || []).forEach(function (c) { var d = String(c.date || c.start || "").slice(0, 10); if (d) checkinDays[d] = (checkinDays[d] || 0) + dayMinutes(c); });
+  var studyMinutes = Object.keys(checkinDays).reduce(function (a, d) { return a + checkinDays[d]; }, 0);
+  var monday = key(mondayOf(today));
+  function inThisWeek(d) { return d && d >= monday && d <= key(today); }
+  var week = {
+    days: Object.keys(checkinDays).filter(inThisWeek).length,
+    minutes: Object.keys(checkinDays).filter(inThisWeek).reduce(function (a, d) { return a + checkinDays[d]; }, 0),
+    notes: (C.notes || []).filter(function (n) { return inThisWeek(n.date); }).length,
+    reports: (C.reports || []).filter(function (r) { return inThisWeek(r.date); }).length
+  };
+  var nextQuests = quests.filter(function (q) { return !q.optional && !q.done; });
+  var lastCleared = quests.filter(function (q) { return !q.optional && q.done; }).sort(function (a, b) { return a.doneDate < b.doneDate ? -1 : 1; }).pop();
+
   function $(id) { return document.getElementById(id); }
 
   /* ── 대시보드 ──────────────────────────────────── */
@@ -290,8 +313,8 @@
     } else if (allDone) {
       text = "아홉 시즌을 모두 마쳤어요. 1년 동안 수고했어요!";
     } else {
-      text = (currentWeek > totalWeeks ? "예정된 " + totalWeeks + "주차가 지났어요. " : "지금은 " + currentWeek + "주차, ") +
-        current.meta.code + " " + current.meta.title + " 수강 중이에요. 전체 메인 과제의 " + overallPct + "%를 끝냈어요.";
+      text = "지금 여기는 " + current.meta.code + " " + current.meta.title + (nextQuests[0] ? "의 “" + nextQuests[0].quest + "”" : "") + "예요. " +
+        "지금까지 과제 " + mainDoneCount + "개를 깼어요(전체의 " + overallPct + "%).";
     }
     statusEl.textContent = text;
   }
@@ -301,9 +324,14 @@
     var note;
     if (today < start) note = (start.getMonth() + 1) + "월 " + start.getDate() + "일에 개강해요. 첫 과제부터 천천히 가봐요.";
     else if (allDone) note = "모든 배지를 모았어요.";
-    else if (slipWeeks) note = "리포트를 못 낸 과제는 이번 주차로 옮겼어요. 그만큼 일정이 " + slipWeeks + "주 밀려 종강이 " + totalWeeks + "주차가 됐어요(원래 " + planWeeks + "주차). 밀린 건 실패가 아니라 이 속도로 가고 있다는 뜻이에요.";
-    else if (ahead.length) note = "다음 주차 과제를 " + ahead.length + "개 미리 끝냈어요. 일정보다 앞서 있어요.";
-    else note = "딱 일정대로 가고 있어요.";
+    else {
+      var bits = [];
+      if (week.days) bits.push("출석 " + week.days + "일");
+      if (week.minutes) bits.push("공부 " + durText(week.minutes));
+      if (week.notes) bits.push("노트 " + week.notes + "편");
+      if (week.reports) bits.push("리포트 " + week.reports + "편");
+      note = bits.length ? "이번 주 발자국: " + bits.join(", ") + "." : "이번 주 발자국은 아직 없어요. 마음 내킬 때 지금 과제부터 이어가면 돼요.";
+    }
     noteEl.textContent = note;
   }
 
@@ -324,35 +352,25 @@
     }).join("");
   }
 
-  /* 이번 주차 강의: 밀린 과제 → 이번 주차 과제. 다 끝냈으면 다음 주차 미리 보기 */
+  /* 다음 과제: 마감 없이 순서대로. 맨 위는 방금 깬 과제, 그다음이 '지금 여기' */
   var nextEl = $("next-quests");
   if (nextEl) {
-    var w = viewWeek;
     var titleEl = $("todo-title"), datesEl = $("week-dates");
-    if (titleEl) titleEl.textContent = w + "주차 강의";
-    if (datesEl) datesEl.textContent = (start ? weekDates(w) + ", " : "") + "주 " + weekly + "시간 기준" + (currentWeek < 1 ? ". 개강 전이라 1주차를 보여줘요." : "");
-    var thisWeek = quests.filter(function (q) { return !q.optional && q.weekStart <= w && q.weekEnd >= w; });
-    var late = currentWeek >= 1 ? overdue.filter(function (q) { return thisWeek.indexOf(q) === -1; }) : [];
+    if (titleEl) titleEl.textContent = "다음 과제";
+    if (datesEl) datesEl.textContent = "순서대로 이어가요. 마감은 없어요.";
     function item(q, extraTag) {
-      // 원래 계획보다 뒤로 옮겨진 과제에는 '밀림'과 원래 주차를 붙여요
-      if (!extraTag && !q.done && q.planStart && q.weekStart > q.planStart) extraTag = "밀림";
-      var tags = (extraTag ? '<span class="tag tag-밀림">' + extraTag + "</span> " : "") +
+      var tags = (extraTag ? '<span class="tag tag-now">' + extraTag + "</span> " : "") +
         (q.type !== "메인" ? '<span class="tag tag-' + esc(q.type) + '">' + esc(q.type) + "</span> " : "");
       return '<li class="' + (q.done ? "is-done" : "") + '"><span class="todo-title">' + tags + esc(q.quest) + "</span>" +
-        '<span class="todo-meta">' + esc(weekLabel(q)) + (!q.done && q.planStart && q.weekStart > q.planStart ? " (원래 " + q.planStart + "주차)" : "") + ", " + esc(q.season) + ", 약 " + q.hours + "시간" + (q.done ? ", 끝냄" : "") + "</span>" +
+        '<span class="todo-meta">' + esc(q.season) + ", 약 " + q.hours + "시간" + (q.done ? ", " + esc(q.doneDate) + "에 깸" : "") + "</span>" +
         (q.practice && !q.done ? '<span class="todo-practice">실습 거리: ' + esc(q.practice) + "</span>" : "") +
         (!q.done ? branchesHtml(q.branches, q.id) : "") +
         (!q.done ? '<a class="owner-only todo-write" hidden href="' + esc(cfg.writeUrl) + "?quest=" + encodeURIComponent(q.id) + '">리포트 쓰기</a>' : "") + "</li>";
     }
-    var html = late.map(function (q) { return item(q, "밀림"); }).join("") + thisWeek.map(function (q) { return item(q); }).join("");
-    var left = late.length + thisWeek.filter(function (q) { return !q.done; }).length;
-    if (!left) {
-      var preview = quests.filter(function (q) { return !q.optional && !q.done && q.weekStart > w; }).slice(0, 2);
-      html += '<li class="week-clear">이번 주차 강의를 다 들었어요!' + (preview.length ? " 다음 주차를 미리 시작해도 좋아요." : "") + "</li>" +
-        preview.map(function (q) { return item(q, "예습"); }).join("");
-    }
+    var html = (lastCleared ? item(lastCleared) : "") +
+      nextQuests.slice(0, 3).map(function (q, i) { return item(q, i === 0 ? "지금 여기" : ""); }).join("");
     nextEl.innerHTML = html || '<li class="empty">남은 과제가 없어요.</li>';
-    var first = nextEl.querySelector("li:not(.is-done):not(.week-clear)");
+    var first = nextEl.querySelector("li:not(.is-done)");
     if (first) first.classList.add("is-cursor");
   }
 
@@ -367,7 +385,7 @@
       ["연속 출석", streak + "주"],
       ["인출", quests.filter(function (q) { return q.recalled; }).length + "회"],
       ["제출 리포트", (C.reports || []).length + "편"],
-      ["종강 예정", courseEnd ? totalWeeks + "주차, " + fmtMonth(courseEnd) : totalWeeks + "주차"]
+      ["공부한 시간", durText(studyMinutes)]
     ];
     cardEl.innerHTML =
       '<div class="card-top">' +
@@ -386,21 +404,19 @@
   C.courseSummary = { pct: overallPct, level: level, done: mainDoneCount, total: mainCount };
   document.querySelectorAll("[data-course-pct] > span").forEach(function (el) { el.style.width = overallPct + "%"; });
   if (courseCards.length) {
-    var hw = Math.max(1, currentWeek);
-    var weekLeft = quests.filter(function (q) { return !q.optional && !q.done && q.weekStart <= hw && q.weekEnd >= hw; });
     var line;
     if (start && today < start) line = "개강까지 " + Math.round((start - today) / DAY) + "일 남았어요.";
     else if (allDone) line = "아홉 시즌을 모두 마쳤어요.";
-    else line = (currentWeek > totalWeeks ? totalWeeks + "주차가 지났어요. " : currentWeek + "주차, ") + current.meta.code + " " + current.meta.title + " 수강 중";
-    var todo = overdue.length ? "밀린 과제 " + overdue.length + "개" : weekLeft.length ? "이번 주 남은 과제 " + weekLeft.length + "개" : "이번 주 과제를 다 했어요";
-    var nextQ = overdue[0] || weekLeft[0];
+    else line = current.meta.code + " " + current.meta.title + " 수강 중";
+    var todo = "과제 " + mainDoneCount + "개 깼어요" + (studyMinutes ? ", 공부 " + durText(studyMinutes) : "");
+    var nextQ = nextQuests[0];
     C.courseSummary.line = line;
     var html =
       '<div class="home-course-top"><span class="season-badge" data-badge="' + esc(current ? current.meta.code : "S9") + '" data-unlocked aria-hidden="true"></span>' +
       '<div><p class="home-course-line">' + esc(line) + '</p><p class="home-course-todo">' + esc(todo) + "</p></div></div>" +
       '<div class="bar-row"><span class="bar-label">진도</span><span class="bar bar-hp"><span style="width:' + overallPct + '%"></span></span><span class="bar-num">' + overallPct + "%</span></div>" +
       '<div class="bar-row"><span class="bar-label">Lv.' + level + '</span><span class="bar bar-xp"><span style="width:' + Math.round(xpInLevel / cfg.xpPerLevel * 100) + '%"></span></span><span class="bar-num">' + xpInLevel + "/" + cfg.xpPerLevel + "</span></div>" +
-      (nextQ ? '<p class="home-course-next"><span>다음 과제</span> ' + esc(nextQ.quest) + "</p>" : "");
+      (nextQ ? '<p class="home-course-next"><span>지금 여기</span> ' + esc(nextQ.quest) + "</p>" : "");
     courseCards.forEach(function (el) { el.innerHTML = html; });
     drawBadges();
   }
@@ -530,7 +546,8 @@
       if (b) b.setAttribute(allDone || i <= currentIndex ? "data-unlocked" : "data-locked", "");
     }
     sel("data-season-dates", s.meta.id).forEach(function (el) {
-      el.textContent = s.planStart ? s.weekFrom + "~" + s.weekTo + "주차 (" + fmtFull(s.planStart) + " ~ " + fmtFull(s.planEnd) + ")" : s.weekFrom + "~" + s.weekTo + "주차";
+      var hrs = quests.filter(function (q) { return q.season === s.meta.id && !q.optional; }).reduce(function (a, q) { return a + q.hours; }, 0);
+      el.textContent = "메인 과제 " + s.mainCount + "개, 약 " + hrs + "시간";
     });
     sel("data-season-progress", s.meta.id).forEach(function (el) {
       el.textContent = s.mainDone + "/" + s.mainCount + (s.bossBeaten ? ", 보스 격파" : "");
@@ -553,21 +570,18 @@
     }
     var main = [], side = [];
     rows.forEach(function (r) { var q = byId[r.getAttribute("data-quest")]; (q && q.optional ? side : main).push(r); });
-    var frag = document.createDocumentFragment(), lastWeek = null;
+    var frag = document.createDocumentFragment();
     main.forEach(function (r) {
-      var q = byId[r.getAttribute("data-quest")];
-      if (q && q.weekStart !== lastWeek) {
-        lastWeek = q.weekStart;
-        frag.appendChild(headRow(q.weekStart + "주차", weekDates(q.weekStart), q.weekStart === currentWeek ? "is-now" : ""));
-      }
-      if (q && q.weekEnd > q.weekStart) {
+      // 주차 대신 '지금 여기'만 표시해요
+      if (nextQuests[0] && r.getAttribute("data-quest") === nextQuests[0].id) {
+        r.classList.add("is-here");
         var cell = r.querySelector(".c-quest");
-        if (cell) cell.insertAdjacentHTML("beforeend", ' <span class="span-weeks">' + esc(weekLabel(q)) + "에 걸쳐</span>");
+        if (cell) cell.insertAdjacentHTML("afterbegin", '<span class="tag tag-now">지금 여기</span> ');
       }
       frag.appendChild(r);
     });
     if (side.length) {
-      frag.appendChild(headRow("선택 과제", "주차에 넣지 않았어요. 재밌어서 더 하고 싶을 때만 해요.", "is-side"));
+      frag.appendChild(headRow("선택 과제", "재밌어서 더 하고 싶을 때만 해요.", "is-side"));
       side.forEach(function (r) { frag.appendChild(r); });
     }
     tbody.appendChild(frag);

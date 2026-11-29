@@ -75,7 +75,6 @@
     var label = (q.hidden ? "[" + q.field + "] " : "[" + String(q.season).split(" ")[0] + "] ") + q.quest;
     if (q.done) label += " (완료)";
     else if (q.hidden) label += "";
-    else if (!q.optional) label += " (" + computed.weekLabel(q) + ")";
     return node("option", { value: q.id }, label);
   }
 
@@ -83,8 +82,6 @@
     var sel = f.quest;
     sel.textContent = "";
     sel.appendChild(node("option", { value: "" }, "과제를 고르세요"));
-    var started = computed.currentWeek >= 1;
-    var w = Math.max(1, computed.currentWeek);
     var used = {};
     function group(label, list) {
       if (!list.length) return;
@@ -92,10 +89,8 @@
       list.forEach(function (q) { used[q.id] = true; g.appendChild(optionFor(q)); });
       sel.appendChild(g);
     }
-    var late = computed.overdue.slice();
-    var now = computed.quests.filter(function (q) { return !q.optional && q.weekStart <= w && q.weekEnd >= w && late.indexOf(q) === -1; });
-    group("밀린 과제", late);
-    group((started ? "이번 주" : "개강 첫 주") + " (" + w + "주차)", now);
+    // 마감 없이 순서대로: 아직 안 깬 메인 과제 앞쪽 몇 개를 먼저 보여 줘요
+    group("다음 과제", computed.quests.filter(function (q) { return !q.optional && !q.done; }).slice(0, 4));
     (C.seasons || []).forEach(function (s) {
       group(s.code + " " + s.title, computed.quests.filter(function (q) { return q.season === s.id && !used[q.id]; }));
     });
@@ -106,10 +101,7 @@
   function defaultQuest() {
     var want = params.get("quest");
     if (want && questsById[want]) return want;
-    var w = Math.max(1, computed.currentWeek);
-    var pick = computed.overdue[0] ||
-      computed.quests.filter(function (q) { return !q.optional && !q.done && q.weekStart <= w && q.weekEnd >= w; })[0] ||
-      computed.quests.filter(function (q) { return !q.optional && !q.done; })[0];
+    var pick = computed.quests.filter(function (q) { return !q.optional && !q.done; })[0];
     return pick ? pick.id : "";
   }
 
