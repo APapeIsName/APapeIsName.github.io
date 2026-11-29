@@ -48,3 +48,9 @@
   note: 무료, 24강. 한국어 자막은 15강까지. S5 MIT 6.006 전에 파이썬 익히기, 후반 시뮬레이션 강의는 S4 확률과 짝
   project: cs
   added: "2026-11-29"
+- id: boost6006kr
+  title: "[MIT] 파이썬을 이용한 알고리즘의 이해 (부스트코스, MIT 6.006 한국어 번역)"
+  url: https://boostcourse.org/cs113
+  note: 무료. 커넥트재단이 번역한 MIT 6.006 강의(Demaine, Devadas). S5를 한국어로 듣고 싶을 때
+  project: cs
+  added: "2026-11-29"
